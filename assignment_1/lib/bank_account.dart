@@ -2,6 +2,7 @@ abstract class BankAccount {
   int _accountNumber;
   String _accountHolderName;
   double _balance;
+  List<String> transactionHistory = []; 
 
   BankAccount({
     required int accountNumber,
@@ -17,6 +18,10 @@ abstract class BankAccount {
 
   String displayAccountInfo(){
     return "Account Number: $_accountNumber, Name: $_accountHolderName, Balance: $_balance";
+  }
+
+  List displayTransactionHistory(){
+    return transactionHistory;
   }
 
   //getters
