@@ -3,16 +3,20 @@ abstract class BankAccount {
   String _accountHolderName;
   double _balance;
 
-  BankAccount(
-    this._accountNumber,
-    this._accountHolderName, 
-    this._balance);
+  BankAccount({
+    required int accountNumber,
+    required String accountHolderName, 
+    required double balance,
+    }) : _accountNumber = accountNumber,
+    _accountHolderName = accountHolderName,
+    _balance = balance;
 
-  void withdraw(double amount);
-  void deposit(double amount);
+
+  bool withdraw(double amount);
+  bool deposit(double amount);
 
   String displayAccountInfo(){
-    return "Account Info";
+    return "Account Number: $_accountNumber, Name: $_accountHolderName, Balance: $_balance";
   }
 
   //getters
@@ -42,6 +46,3 @@ abstract class BankAccount {
   }
 }
 
-abstract class InterestBearing {
-  double calculateInterest();
-}
